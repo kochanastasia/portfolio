@@ -27,6 +27,11 @@ jobs:
         run: |
           unzip -q kochkina-portfolio-complete.zip -d "$RUNNER_TEMP/portfolio"
           test -f "$RUNNER_TEMP/portfolio/kochkina-portfolio/index.html"
+      - name: Keep the back icon centered
+        working-directory: ${{ runner.temp }}/portfolio/kochkina-portfolio
+        run: |
+          sed -i '/^\.back:hover i{transform:translateX(-3px)}/d' assets/style.css
+          sed -i 's|assets/style\.css?v=[^"]*|assets/style.css?v=back-hover|g' projects/*.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/portfolio/kochkina-portfolio
