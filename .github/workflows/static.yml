@@ -29,6 +29,7 @@ jobs:
           unzip -oq kino-case-update.zip -d "$RUNNER_TEMP/portfolio"
           unzip -oq maps-case-update.zip -d "$RUNNER_TEMP/portfolio"
           unzip -oq dodo-case-update.zip -d "$RUNNER_TEMP/portfolio"
+          unzip -oq profi-case-update.zip -d "$RUNNER_TEMP/portfolio"
           test -f "$RUNNER_TEMP/portfolio/kochkina-portfolio/index.html"
       - name: Keep the back icon centered
         working-directory: ${{ runner.temp }}/portfolio/kochkina-portfolio
